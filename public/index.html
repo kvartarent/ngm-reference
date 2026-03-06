@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НГМ Справочник — Новая Германская Медицина</title>
+  <meta name="description"
+    content="Справочник заболеваний по Новой Германской Медицине доктора Хамера. Поиск биологических конфликтов, зародышевых листков и фаз СБП.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Фоновая анимация -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Хедер -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🧬</span>
+        <div class="logo-text">
+          <h1>НГМ Справочник</h1>
+          <span class="logo-subtitle">Новая Германская Медицина</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="search" id="nav-search">
+          <span class="nav-icon">🔍</span> Поиск
+        </button>
+        <button class="nav-btn" data-view="ask" id="nav-ask">
+          <span class="nav-icon">🤖</span> AI Вопрос
+        </button>
+        <button class="nav-btn" data-view="quiz" id="nav-quiz">
+          <span class="nav-icon">🩺</span> Опрос
+        </button>
+        <button class="nav-btn" data-view="laws" id="nav-laws">
+          <span class="nav-icon">📖</span> 5 Законов
+        </button>
+        <button class="nav-btn" data-view="categories" id="nav-categories">
+          <span class="nav-icon">🗂</span> Категории
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ===== Поиск ===== -->
+    <section id="view-search" class="view active">
+      <div class="search-hero">
+        <h2 class="hero-title">Найти заболевание</h2>
+        <p class="hero-subtitle">Введите название болезни, симптома или органа</p>
+        <div class="search-box" id="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Например: рак лёгких, псориаз, мигрень..."
+            autocomplete="off">
+          <button class="search-clear" id="search-clear">&times;</button>
+        </div>
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+      <div class="results-container" id="results-container"></div>
+    </section>
+
+    <!-- ===== AI Вопрос ===== -->
+    <section id="view-ask" class="view">
+      <div class="search-hero">
+        <h2 class="hero-title">Задать вопрос AI</h2>
+        <p class="hero-subtitle">Свободный вопрос по Новой Германской Медицине</p>
+        <div class="ask-box">
+          <textarea id="ask-input" placeholder="Например: Почему возникает аллергия на кошек с точки зрения НГМ?"
+            rows="3"></textarea>
+          <button class="ask-btn" id="ask-btn">
+            <span class="ask-btn-icon">✨</span> Спросить AI
+          </button>
+        </div>
+      </div>
+      <div class="ai-response-container" id="ai-response"></div>
+    </section>
+
+    <!-- ===== Квиз / Опрос ===== -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-wrapper">
+        <div class="quiz-header">
+          <h2 class="hero-title">Диагностический опрос</h2>
+          <p class="hero-subtitle">Ответьте на вопросы — AI проанализирует ситуацию с точки зрения НГМ</p>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="quiz-progress" id="quiz-progress">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <span class="quiz-progress-label" id="quiz-progress-label">Шаг 1 из 7</span>
+        </div>
+
+        <!-- Область вопросов -->
+        <div class="quiz-card" id="quiz-card">
+          <!-- Контент вопроса рендерится JS -->
+        </div>
+
+        <!-- Навигация по шагам -->
+        <div class="quiz-nav" id="quiz-nav">
+          <button class="quiz-btn-back" id="quiz-back">← Назад</button>
+          <button class="quiz-btn-next" id="quiz-next">Далее →</button>
+        </div>
+
+        <!-- Результат AI -->
+        <div class="quiz-result" id="quiz-result"></div>
+      </div>
+    </section>
+
+    <!-- ===== 5 Законов ===== -->
+    <section id="view-laws" class="view">
+      <div class="laws-container">
+        <h2 class="hero-title">5 Биологических Законов</h2>
+        <p class="hero-subtitle">Основа Новой Германской Медицины</p>
+
+        <div class="law-card" data-law="1">
+          <div class="law-number">1</div>
+          <div class="law-content">
+            <h3>Железное правило</h3>
+            <p>Каждая <strong>Специальная Биологическая Программа (СБП)</strong> запускается <strong>DHS</strong> —
+              синдромом Дирка Хамера: неожиданным, острым, драматическим, изолирующим шоковым событием.</p>
+            <ul>
+              <li>Содержание конфликта определяет <strong>локализацию в мозге</strong> (Очаг Хамера)</li>
+              <li>Очаг Хамера определяет <strong>орган-мишень</strong></li>
+              <li>Психе — мозг — орган: всё связано и синхронно</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="law-card" data-law="2">
+          <div class="law-number">2</div>
+          <div class="law-content">
+            <h3>Двухфазность</h3>
+            <p>Каждая СБП протекает в <strong>двух фазах</strong> (при условии разрешения конфликта):</p>
+            <ul>
+              <li><strong>CA-фаза</strong> (Конфликтоактивная) — симпатикотония: холодные конечности, бессонница, потеря
+                аппетита, стресс</li>
+              <li><strong>PCL-фаза</strong> (Восстановительная) — ваготония: усталость, жар, отёк, воспаление, боли</li>
+              <li><strong>Эпикриз</strong> — кратковременный рецидив в середине фазы восстановления</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="law-card" data-law="3">
+          <div class="law-number">3</div>
+          <div class="law-content">
+            <h3>Онтогенетическая система</h3>
+            <p>Реакция ткани зависит от <strong>зародышевого листка</strong>:</p>
+            <div class="germ-layers-mini">
+              <div class="gl-item endoderm"><strong>Эндодерма</strong> → Ствол мозга → Рост опухоли в CA</div>
+              <div class="gl-item old-mesoderm"><strong>Ст. мезодерма</strong> → Мозжечок → Рост опухоли в CA</div>
+              <div class="gl-item new-mesoderm"><strong>Н. мезодерма</strong> → Бел. вещество → Некроз в CA, рост в PCL
+              </div>
+              <div class="gl-item ectoderm"><strong>Эктодерма</strong> → Кора мозга → Язвы в CA, воспаление в PCL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="law-card" data-law="4">
+          <div class="law-number">4</div>
+          <div class="law-content">
+            <h3>Онтогенетическая система микробов</h3>
+            <p>Микробы (бактерии, грибки, вирусы) — <strong>не причина болезней</strong>, а помощники в фазе
+              восстановления.</p>
+            <ul>
+              <li><strong>Грибки и микобактерии</strong> — разрушают опухоли эндодермы и старой мезодермы</li>
+              <li><strong>Бактерии</strong> — помогают восстанавливать ткани новой мезодермы</li>
+              <li><strong>Вирусы</strong> — участвуют в восстановлении тканей эктодермы</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="law-card" data-law="5">
+          <div class="law-number">5</div>
+          <div class="law-content">
+            <h3>Квинтэссенция</h3>
+            <p>Каждая так называемая «болезнь» — это <strong>Осмысленная Биологическая Специальная Программа</strong>
+              природы, разработанная за миллионы лет эволюции для помощи организму в преодолении биологического
+              конфликта.</p>
+            <p>Не существует «ошибок» природы — каждый симптом имеет <strong>биологический смысл</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Категории ===== -->
+    <section id="view-categories" class="view">
+      <div class="categories-container">
+        <h2 class="hero-title">Категории</h2>
+        <p class="hero-subtitle">Навигация по зародышевым листкам и системам органов</p>
+
+        <h3 class="section-title">Зародышевые листки</h3>
+        <div class="germ-layers-grid" id="germ-layers-grid"></div>
+
+        <h3 class="section-title">Системы органов</h3>
+        <div class="categories-grid" id="categories-grid"></div>
+
+        <div class="category-results" id="category-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Дисклеймер -->
+  <footer id="app-footer">
+    <div class="disclaimer">
+      ⚕️ Информация носит <strong>образовательный характер</strong> и основана на работах доктора Р.Г. Хамера.
+      Не является медицинской консультацией. При проблемах со здоровьем обращайтесь к врачу.
+    </div>
+  </footer>
+
+  <!-- Модальное окно карточки -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
